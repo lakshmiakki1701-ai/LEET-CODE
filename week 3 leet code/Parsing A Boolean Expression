@@ -1,0 +1,45 @@
+class Solution {
+    public boolean parseBoolExpr(String expression) {
+        java.util.Stack<Character> stack = new java.util.Stack<>();
+        
+        for (int i = 0; i < expression.length(); i++) {
+            char c = expression.charAt(i);
+            
+            if (c == ')') {
+                java.util.List<Character> values = new java.util.ArrayList<>();
+                while (!stack.isEmpty() && stack.peek() != '(') {
+                    values.add(stack.pop());
+                }
+                stack.pop();
+                char op = stack.pop();
+                
+                if (op == '!') {
+                    char val = values.get(0);
+                    stack.push(val == 't' ? 'f' : 't');
+                } else if (op == '&') {
+                    char res = 't';
+                    for (char val : values) {
+                        if (val == 'f') {
+                            res = 'f';
+                            break;
+                        }
+                    }
+                    stack.push(res);
+                } else if (op == '|') {
+                    char res = 'f';
+                    for (char val : values) {
+                        if (val == 't') {
+                            res = 't';
+                            break;
+                        }
+                    }
+                    stack.push(res);
+                }
+            } else if (c != ',') {
+                stack.push(c);
+            }
+        }
+        
+        return stack.peek() == 't';
+    }
+}
